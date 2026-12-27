@@ -6,722 +6,116 @@ layout: null
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Muhammad Irham — Personal Portfolio</title>
-  <meta name="description" content="IT engineer in Johor, Malaysia, supporting NVIDIA GB200 AI infrastructure, Linux systems, and data center operations.">
+  <meta name="description" content="Muhammad Irham — IT engineer supporting NVIDIA GB200 AI infrastructure, data center operations, Linux systems, and practical technology projects.">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>Muhammad Irham — AI Infrastructure &amp; IT Operations</title>
   <link rel="canonical" href="{{ site.github.url | replace: 'http://', 'https://' }}/">
-
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Muhammad Irham — Personal Portfolio">
-  <meta property="og:description" content="IT engineer in Johor, Malaysia, supporting NVIDIA GB200 AI infrastructure.">
+  <meta property="og:description" content="IT engineer in Johor, Malaysia, supporting NVIDIA GB200 AI infrastructure. Explore my engineering experience and selected practical technology projects.">
   <meta property="og:url" content="{{ site.github.url | replace: 'http://', 'https://' }}/">
   <meta property="og:image" content="{{ site.github.url | replace: 'http://', 'https://' }}/assets/social-preview-v33.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:alt" content="Muhammad Irham — AI Infrastructure and IT Operations portfolio">
-
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Muhammad Irham — Personal Portfolio">
-  <meta name="twitter:description" content="IT engineer in Johor, Malaysia, supporting NVIDIA GB200 AI infrastructure.">
+  <meta name="twitter:description" content="IT engineer in Johor, Malaysia, supporting NVIDIA GB200 AI infrastructure. Explore my engineering experience and selected practical technology projects.">
   <meta name="twitter:image" content="{{ site.github.url | replace: 'http://', 'https://' }}/assets/social-preview-v33.png">
-
   <style>
-    :root {
-      --paper: #f5f6f2;
-      --white: #ffffff;
-      --ink: #182b30;
-      --muted: #57686b;
-      --line: #dce3de;
-      --green: #12634e;
-      --lime: #d9f19f;
-      --radius: 20px;
-      --radius-sm: 12px;
-      --max: 1100px;
-    }
+    :root{--paper:#f5f6f2;--white:#fff;--ink:#182b30;--muted:#57686b;--line:#dce3de;--green:#12634e;--lime:#d9f19f;--round:23px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 'Segoe UI',system-ui,sans-serif}
+    a{color:inherit;text-decoration:none}
+    button,a,summary{-webkit-tap-highlight-color:transparent}
+    a:focus-visible,summary:focus-visible{outline:3px solid #33866a;outline-offset:5px}
+    h1,h2,h3,p{margin:0}
+    h1,h2,h3{line-height:1.1;letter-spacing:-.045em}
+    p{color:var(--muted)}
+    .wrap{width:min(1200px,calc(100% - 64px));margin:auto}
+    .nav{position:sticky;top:0;background:#f5f6f2f2;backdrop-filter:blur(14px);z-index:10;border-bottom:1px solid var(--line)}
+    .nav .wrap{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:750;letter-spacing:-.04em}
+    .mark{height:36px;width:36px;display:grid;place-items:center;background:var(--ink);color:white;border-radius:11px;font-size:15px}
+    .navlinks{display:flex;align-items:center;gap:27px;font-size:13px;color:var(--muted);font-weight:600}
+    .navlinks a:hover{color:var(--green)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:15px;padding:12px 18px;font-weight:650;font-size:13px;border:1px solid var(--line);border-radius:10px;background:white;transition:transform .2s,background .2s;white-space:nowrap}
+    .btn:hover{transform:translateY(-2px);background:#e8f1e9}
+    .btn.dark{color:#fff;background:var(--green);border-color:var(--green)}
+    .btn.dark:hover{background:#184f40}
+    .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:750;color:var(--green);display:flex;align-items:center;gap:8px}
+    .dot{width:8px;height:8px;display:inline-block;border-radius:50%;background:#53a778;box-shadow:0 0 0 4px #53a77822}
+    .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:28px}
+    .hero-main{background:#fff;border:1px solid var(--line);border-radius:var(--round);padding:clamp(28px,4.2vw,58px);display:flex;flex-direction:column;justify-content:center;min-height:410px}
+    .hero h1{font-size:clamp(45px,5.6vw,78px);font-weight:730;line-height:.99;margin:23px 0 15px}
+    .hero h1 span{color:var(--green)}
+    .hero .role{font-size:clamp(17px,2vw,23px);font-weight:650;letter-spacing:-.025em;color:var(--ink);margin-bottom:13px}
+    .hero-main p{max-width:500px}
+    .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}
+    .hero-side{display:grid;grid-template-rows:minmax(240px,1fr) auto;gap:16px}
+    .photo{position:relative;min-height:260px;overflow:hidden;border-radius:var(--round);background:linear-gradient(135deg,#fcfdfb 0%,#edf4ef 55%,#e4edf3 100%);display:flex;flex-direction:column;justify-content:space-between;padding:22px;border:1px solid var(--line)}
+    .photo:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 100% 0%,#d8e9de66,transparent 35%),radial-gradient(circle at 0% 100%,#d9e6f466,transparent 35%)}
+    .photo>*{position:relative}
+    .photo .eyebrow{color:var(--green)}
+    .photo h3{font-size:35px;letter-spacing:-.05em;line-height:1.02;margin:0 0 10px}
+    .photo p{max-width:320px;font-size:13px;line-height:1.5;color:#52666a}
+    .photo small{color:#6a7b7e;font-size:11px}
+    .photo-label{align-self:flex-end;background:#ffffffbf;border:1px solid #d8e2db;border-radius:30px;padding:6px 12px;font-size:10px;letter-spacing:.06em;color:#41555c;font-weight:650}
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: var(--paper);
-      color: var(--ink);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    /* Circular profile picture layout */
+    .identity-visual{display:flex;align-items:center;justify-content:center;min-height:150px;margin:8px 0}
+    .avatar-ring{width:136px;height:136px;border-radius:50%;padding:5px;background:linear-gradient(135deg,#ffffff 0%,#d8e9de 100%);border:1px solid #cfdcd3;box-shadow:0 14px 32px rgba(24,43,48,.12);display:grid;place-items:center}
+    .avatar-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center top;display:block;background:#dce3de}
 
-    /* Navigation */
-    .nav {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(245, 246, 242, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-    .nav .wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: -0.01em;
-    }
-    .mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--green);
-      color: var(--lime);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 0.85rem;
-    }
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .nav-links a:hover { color: var(--green); }
-
-    /* Hero */
-    .hero {
-      padding: 64px 0 40px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 32px;
-      align-items: stretch;
-    }
-    .hero-main {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .eyebrow {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--green);
-      margin-bottom: 14px;
-    }
-    h1 {
-      font-size: clamp(2rem, 3.6vw, 3rem);
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      margin-bottom: 18px;
-    }
-    .lead {
-      color: var(--muted);
-      font-size: 1.02rem;
-      max-width: 56ch;
-      margin-bottom: 28px;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 20px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      border: 1px solid var(--line);
-      background: var(--white);
-      color: var(--ink);
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .btn:hover { transform: translateY(-1px); border-color: var(--green); }
-    .btn.primary {
-      background: var(--green);
-      color: var(--white);
-      border-color: var(--green);
-    }
-
-    /* Personal Identity Card with Circular Profile Picture */
-    .identity-card {
-      background: linear-gradient(160deg, #f3f6f1 0%, #e7efe9 100%);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 28px 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-    }
-    .identity-top {
-      display: flex;
-      justify-content: flex-end;
-    }
-    .pill {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--line);
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-    .identity-visual {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      margin: 20px 0 24px;
-    }
-    .avatar-ring {
-      width: 148px;
-      height: 148px;
-      border-radius: 50%;
-      padding: 6px;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(217, 241, 159, 0.7));
-      box-shadow: 0 14px 32px rgba(24, 43, 48, 0.10);
-      display: grid;
-      place-items: center;
-    }
-    .avatar-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-      background: #dce3de;
-    }
-    .identity-copy .sub {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--green);
-      margin-bottom: 6px;
-    }
-    .identity-copy h2 {
-      font-size: 1.65rem;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-    .identity-copy p {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-    .identity-copy .meta {
-      font-size: 0.8rem;
-      color: var(--green);
-      font-weight: 600;
-    }
-
-    /* Focus Strip */
-    .strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 56px;
-    }
-    .strip > div {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      padding: 18px 20px;
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-    }
-    .icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: #eaf3ef;
-      color: var(--green);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
-    .strip h3 { font-size: 0.95rem; margin-bottom: 3px; }
-    .strip p { font-size: 0.85rem; color: var(--muted); }
-
-    /* Sections */
-    .section { padding: 36px 0 56px; }
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-    .section-head h2 {
-      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-      letter-spacing: -0.02em;
-    }
-    .section-note {
-      font-size: 0.9rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    /* Projects 2x2 Grid */
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-    .project {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .project.featured {
-      border-color: var(--green);
-      box-shadow: 0 10px 28px rgba(18, 99, 78, 0.06);
-    }
-    .visual {
-      padding: 22px;
-      border-bottom: 1px solid var(--line);
-    }
-    .visual.shift { background: #e9f3ee; }
-    .visual.arus { background: #eef4e6; }
-    .visual.aurora { background: #eaf0f4; }
-    .visual.solar { background: #f4f1e6; }
-    .mini {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .minihead {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .minihead span {
-      color: var(--green);
-      font-weight: 600;
-    }
-    .project-body {
-      padding: 22px 24px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-    .project-body h3 { font-size: 1.12rem; }
-    .project-body p { font-size: 0.92rem; color: var(--muted); }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: auto;
-      padding-top: 8px;
-    }
-    .tag {
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      color: var(--ink);
-    }
-
-    /* Approach */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-    .card {
-      background: var(--white);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px;
-    }
-    .card h3 { font-size: 1.02rem; margin-bottom: 8px; }
-    .card p { font-size: 0.9rem; color: var(--muted); }
-
-    /* About / Background */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
-    }
-    .timeline {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .timeline li {
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-    }
-    .timeline li:last-child { border-bottom: none; padding-bottom: 0; }
-    .role { font-weight: 700; font-size: 0.96rem; }
-    .org { font-size: 0.88rem; color: var(--green); font-weight: 600; }
-    .detail { font-size: 0.86rem; color: var(--muted); margin-top: 4px; }
-
-    .stack { display: flex; flex-direction: column; gap: 18px; }
-    .cred-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 0.88rem;
-    }
-    .cred-list li strong { display: block; color: var(--ink); }
-    .cred-list li span { color: var(--muted); font-size: 0.82rem; }
-
-    /* Contact */
-    .contact {
-      background: var(--ink);
-      color: var(--white);
-      border-radius: var(--radius);
-      padding: 40px;
-      margin: 16px 0 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-    .contact .eyebrow { color: var(--lime); }
-    .contact h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); margin-bottom: 8px; }
-    .contact p { color: #cbd6d8; max-width: 50ch; font-size: 0.95rem; }
-    .contact .btn {
-      background: var(--lime);
-      color: var(--ink);
-      border-color: var(--lime);
-    }
-    .contact .btn.secondary {
-      background: transparent;
-      color: var(--white);
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 24px 0 40px;
-      font-size: 0.84rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    @media (max-width: 880px) {
-      .hero, .strip, .projects, .grid-3, .about-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero-main { padding: 28px; }
-      .nav-links { display: none; }
-    }
-  </style>
-</head>
-<body>
-  <header class="nav">
-    <nav class="wrap" aria-label="Main navigation">
-      <a href="#home" class="brand">
-        <span class="mark">MI</span>
-        <span>Muhammad Irham</span>
-      </a>
-      <div class="nav-links">
-        <a href="#projects">Projects</a>
-        <a href="#approach">How I Work</a>
-        <a href="#about">Background</a>
-        <a href="#contact">Connect</a>
-      </div>
-    </nav>
-  </header>
-
-  <main class="wrap" id="home">
-    <!-- Hero -->
-    <section class="hero" aria-label="Introduction">
-      <div class="hero-main">
-        <div>
-          <div class="eyebrow">AI Infrastructure &amp; Data Center Operations</div>
-          <h1>Bridging physical AI hardware with Linux &amp; IT operations.</h1>
-          <p class="lead">
-            IT Engineer based in Johor, Malaysia, supporting NVIDIA GB200 AI infrastructure—from compute trays, NVLink switch trays, OSFP transceivers, structured fiber/copper cabling, and RMA workflows to Linux log analysis and Oracle DB troubleshooting.
-          </p>
-        </div>
-        <div class="actions">
-          <a href="#projects" class="btn primary">View 04 Projects</a>
-          <a href="#contact" class="btn">Get in Touch</a>
-        </div>
-      </div>
-
-      <!-- Personal Identity Card with Circular Profile Picture -->
-      <aside class="identity-card" aria-label="Personal Identity">
-        <div class="identity-top">
-          <span class="pill">Personal Identity</span>
-        </div>
-        <div class="identity-visual">
-          <div class="avatar-ring">
-            <img src="assets/profile.jpg" alt="Muhammad Irham profile photo">
-          </div>
-        </div>
-        <div class="identity-copy">
-          <div class="sub">The Person Behind the Projects</div>
-          <h2>More than my job title.</h2>
-          <p>Engineer by profession. Curious about technology, practical ideas and continuous learning.</p>
-          <div class="meta">Based in Johor, Malaysia · Portfolio 2026</div>
-        </div>
-      </aside>
-    </section>
-
-    <!-- Focus Strip -->
-    <div class="strip" aria-label="Professional focus">
-      <div>
-        <span class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="6" rx="1"/><rect x="4" y="15" width="16" height="6" rx="1"/><line x1="8" y1="6" x2="8.01" y2="6"/><line x1="8" y1="18" x2="8.01" y2="18"/></svg>
-        </span>
-        <div>
-          <h3>NVIDIA GB200 Hardware</h3>
-          <p>Compute trays, NVLink switch trays, OSFP transceivers, RMA, and structured cabling.</p>
-        </div>
-      </div>
-      <div>
-        <span class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-        </span>
-        <div>
-          <h3>Linux &amp; Oracle DB</h3>
-          <p>System log diagnostics, Oracle DB queries, and root-cause troubleshooting.</p>
-        </div>
-      </div>
-      <div>
-        <span class="icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-        </span>
-        <div>
-          <h3>Operational Automation</h3>
-          <p>Practical web tools and desktop utilities built to streamline daily workflows.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- 01 / Projects -->
-    <section id="projects" class="section">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">01 / Selected work</div>
-          <h2>Selected Projects</h2>
-        </div>
-        <div class="section-note">04 selected projects</div>
-      </div>
-
-      <div class="projects">
-        <article class="project featured">
-          <div class="visual shift">
-            <div class="mini">
-              <div class="minihead">Shift / Roster planner <span>Cloud</span></div>
-            </div>
-          </div>
-          <div class="project-body">
-            <h3>Cloud-Based Shift Management System</h3>
-            <p>Web-based roster and shift scheduling platform designed to coordinate 24/7 operations teams, handovers, and shift coverage clearly.</p>
-            <div class="tags">
-              <span class="tag">Operations</span>
-              <span class="tag">Cloud Web App</span>
-              <span class="tag">Scheduling</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project">
-          <div class="visual arus">
-            <div class="mini">
-              <div class="minihead">arus. <span>Salary cycle</span></div>
-            </div>
-          </div>
-          <div class="project-body">
-            <h3>arus — Personal Finance Tracker</h3>
-            <p>Lightweight personal finance tracker structured around monthly salary cycles, recurring commitments, and clear cash-flow visibility.</p>
-            <div class="tags">
-              <span class="tag">Personal Finance</span>
-              <span class="tag">Web App</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project">
-          <div class="visual aurora">
-            <div class="mini">
-              <div class="minihead">Desktop automation <span>Windows</span></div>
-            </div>
-          </div>
-          <div class="project-body">
-            <h3>Windows Desktop Automation Utility</h3>
-            <p>AI-assisted Windows scripting and desktop utility created to automate repetitive administrative tasks and reduce manual friction.</p>
-            <div class="tags">
-              <span class="tag">Windows</span>
-              <span class="tag">AI-Assisted Scripting</span>
-              <span class="tag">Automation</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project">
-          <div class="visual solar">
-            <div class="mini">
-              <div class="minihead">PV thermal control <span>UTeM · 2018–2019</span></div>
-            </div>
-          </div>
-          <div class="project-body">
-            <h3>Active Cooling System for Photovoltaic Panel</h3>
-            <p>Engineering project (Jan 2018 – Jun 2019, Universiti Teknikal Malaysia Melaka) focused on thermal regulation to improve solar panel efficiency.</p>
-            <div class="tags">
-              <span class="tag">Electrical Engineering</span>
-              <span class="tag">Thermal Control</span>
-              <span class="tag">UTeM</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 02 / How I work -->
-    <section class="section" id="approach">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">02 / How I work</div>
-          <h2>From Physical Layer to OS</h2>
-        </div>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <h3>Physical Infrastructure Discipline</h3>
-          <p>Hands-on precision with NVIDIA GB200 racks, compute and NVLink switch trays, OSFP optics, structured fiber optic and copper cabling, and patch panels.</p>
-        </div>
-        <div class="card">
-          <h3>Log-Driven Diagnostics</h3>
-          <p>Pairing hardware checks with Linux log analysis and Oracle DB queries to isolate faults quickly and document clean RMA handoffs.</p>
-        </div>
-        <div class="card">
-          <h3>Continuous Improvement</h3>
-          <p>Building practical internal utilities and maintaining structured documentation so teams can operate reliably at scale.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 / Professional background -->
-    <section class="section" id="about">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">03 / Professional background</div>
-          <h2>Experience, Education &amp; Credentials</h2>
-        </div>
-      </div>
-
-      <div class="about-grid">
-        <div class="card">
-          <h3 style="margin-bottom: 16px;">Career Journey</h3>
-          <ul class="timeline">
-            <li>
-              <div class="role">IT Engineer — AI Infrastructure &amp; Data Center Operations</div>
-              <div class="org">Megaspeed AI · Johor, Malaysia</div>
-              <div class="detail">Supporting NVIDIA GB200 AI infrastructure, compute/NVLink switch trays, OSFP transceivers, RMA workflows, Linux diagnostics, and structured cabling.</div>
-            </li>
-            <li>
-              <div class="role">Engineering &amp; Operations Roles</div>
-              <div class="org">Huawei · VS Industry · Xinyi Solar</div>
-              <div class="detail">Cross-functional technical operations, system support, Oracle DB queries, and industrial engineering environments.</div>
-            </li>
-            <li>
-              <div class="role">Fitter</div>
-              <div class="org">Malaysian Coal Integrated Engineering Service · Feb 2020</div>
-              <div class="detail">Hands-on industrial maintenance and mechanical/electrical field execution.</div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="stack">
-          <div class="card">
-            <h3 style="margin-bottom: 12px;">Education</h3>
-            <ul class="cred-list">
-              <li>
-                <strong>Bachelor of Electrical Engineering</strong>
-                <span>Universiti Teknikal Malaysia Melaka (UTeM) · 2015 – 2019</span>
-              </li>
-              <li>
-                <strong>Matriculation</strong>
-                <span>Kolej Matrikulasi Kedah · 2014</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3 style="margin-bottom: 12px;">Licenses &amp; Certifications</h3>
-            <ul class="cred-list">
-              <li>
-                <strong>CompTIA Server+ (SK0-005)</strong>
-                <span>Packt / Coursera</span>
-              </li>
-              <li>
-                <strong>Linux Fundamentals (4-Course Series)</strong>
-                <span>Pearson / Coursera</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3 style="margin-bottom: 12px;">Volunteering</h3>
-            <ul class="cred-list">
-              <li>
-                <strong>Fit Malaysia</strong>
-                <span>May 2017</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 / Connect -->
-    <section class="contact" id="contact">
-      <div>
-        <div class="eyebrow">04 / Connect</div>
-        <h2>Let's talk technology.</h2>
-        <p>Open to conversations on AI infrastructure, data center operations, Linux systems, and practical engineering tools.</p>
-      </div>
-      <div class="actions">
-        <!-- Replace with your exact LinkedIn profile URL -->
-        <a href="https://www.linkedin.com/in/mirham//" class="btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/ahmcsec-lgtm" class="btn secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </section>
-
-    <footer>
-      <span>© 2026 Muhammad Irham</span>
-      <span>Johor, Malaysia</span>
-    </footer>
-  </main>
-</body>
-</html>
+    .identity-copy{display:flex;flex-direction:column;gap:8px}
+    .quick{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .quick article{border:1px solid var(--line);border-radius:18px;background:#e7eee6;padding:18px 21px}
+    .quick article:nth-child(2){background:#f3ebd7}
+    .quick .big{font-size:30px;line-height:1;font-weight:730;letter-spacing:-.06em;margin:0 0 7px}
+    .quick p{font-size:12px;line-height:1.4;color:#40544c}
+    .strip{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;margin-top:16px;background:#fff}
+    .strip>div{padding:19px;display:flex;gap:11px;align-items:center}
+    .strip>div+div{border-left:1px solid var(--line)}
+    .icon{width:31px;height:31px;flex-shrink:0;display:grid;place-items:center;background:#eaf1e8;color:var(--green);border-radius:9px}
+    .icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .strip b{font-size:12px;display:block}
+    .strip small{font-size:11px;color:var(--muted);display:block}
+    .section{padding-top:57px}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:20px}
+    .section-head h2{font-size:clamp(28px,4vw,43px);margin-top:8px}
+    .section-head p{max-width:380px;font-size:13px}
+    .projects{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .project{background:white;border:1px solid var(--line);border-radius:var(--round);overflow:hidden;display:flex;flex-direction:column}
+    .project.featured{grid-column:1/-1;display:grid;grid-template-columns:1.05fr .95fr}
+    .project-body{padding:25px;display:flex;flex-direction:column;align-items:flex-start;gap:11px}
+    .featured .project-body{padding:32px}
+    .project h3{font-size:27px}
+    .featured h3{font-size:35px}
+    .project p{font-size:14px;line-height:1.6}
+    .meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:11px;font-weight:650;color:#5a6a67}
+    .pill{background:#eaf2e6;color:#35634b;border-radius:30px;padding:4px 10px}
+    .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tags span{font-size:11px;padding:4px 8px;background:#f2f4ef;border-radius:6px;color:#4b6059}
+    .project-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+    .more{width:100%;border-top:1px solid var(--line);padding-top:10px;margin-top:3px}
+    .more summary{cursor:pointer;font-weight:650;font-size:13px;color:var(--green)}
+    .more p{margin:10px 0 0;font-size:13px}
+    .notice{font-size:11px!important;color:#677671}
+    .visual{min-height:205px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:26px 35px 35px}
+    .visual small.label{position:absolute;bottom:9px;left:16px;right:16px;text-align:right;color:#435954;font-size:10px}
+    .visual.shift{background:radial-gradient(circle at 20% 10%,#f6faff,#d8e8f8 70%)}
+    .visual.arus{background:radial-gradient(circle at 70% 20%,#f2ffec,#d3e9d5 80%)}
+    .visual.aurora{background:radial-gradient(circle at 30% 0%,#f6f2ff,#e4def6 85%)}
+    .mini{width:100%;max-width:450px;border:1px solid #ffffff;border-radius:15px;background:#ffffffdd;box-shadow:0 15px 40px #24475f18;overflow:hidden}
+    .minihead{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:1px solid #e5ebe7;font-size:11px;font-weight:700}
+    .minihead span{font-size:9px;font-weight:500;color:#63736e}
+    .minibody{padding:13px 15px}
+    .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+    .calendar i{font:600 10px/1.2 system-ui;padding:5px 0;background:#eaf1f9;border-radius:5px;color:#315373}
+    .calendar i:nth-child(3n){background:#c8e0d3;color:#296449}
+    .calendar i:nth-child(5n){background:#e3def1;color:#67577e}
+    .calendar .day{background:transparent!important;color:#617382!important;font-size:9px}
+    .mini-footer{display:flex;gap:10px;margin-top:13px;font-size:9px;color:#526b73;flex-wrap:wrap}
+    .mini-foote
